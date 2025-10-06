@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model DetectionHistory {
+  id                String   @id @default(cuid())
+  timestamp         DateTime @default(now())
+  commonName        String?
+  scientificName    String?
+  category          String?
+  confidenceNote    String?
+  keyFeatures       Json?
+  safetyNote        String?
+  imageBase64       String?  @db.Text
+  hint              String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model EmailRecipient {
+  id        String  @id @default(cuid())
+  email     String  @unique
+  name      String
+  active    Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SmsRecipient {
+  id        String  @id @default(cuid())
+  phone     String  @unique
+  name      String
+  active    Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DetectionFilter {
+  id          String   @id @default(cuid())
+  objectClass String   @unique
+  enabled     Boolean  @default(true)
+  description String?
+  category    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SystemConfig {
+  id                      String   @id @default(cuid())
+  cameraConfig            Json?
+  analysisDelaySettings   Json?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
